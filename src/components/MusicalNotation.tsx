@@ -16,34 +16,58 @@ export default function MusicalNotation({
   showFingerings = true,
   clef = "treble" 
 }: MusicalNotationProps) {
-  // Calculate staff position for note (simplified for treble clef)
+  // Calculate staff position for note (treble clef)
   const getStaffPosition = (note: Note): number => {
+    // Map note names to positions relative to middle C (C4 = 0)
     const noteMap: { [key: string]: number } = {
       "C": 0, "D": 1, "E": 2, "F": 3, "G": 4, "A": 5, "B": 6
     };
-    const noteValue = noteMap[note.name.charAt(0)];
+    
+    const baseNote = noteMap[note.name.charAt(0)];
     const octaveOffset = (note.octave - 4) * 7;
-    return noteValue + octaveOffset;
+    
+    return baseNote + octaveOffset;
   };
 
-  // Get Y position on staff (middle C = position 0)
+  // Get Y position on staff (treble clef staff lines)
   const getYPosition = (staffPosition: number): number => {
-    return 150 - (staffPosition * 5); // Staff line spacing = 10px
+    // Treble clef staff lines (from bottom to top):
+    // E4 = line 0 (y=140) = staffPosition 2
+    // F4 = space 0 (y=135) = staffPosition 3
+    // G4 = line 1 (y=130) = staffPosition 4
+    // A4 = space 1 (y=125) = staffPosition 5
+    // B4 = line 2 (y=120) = staffPosition 6
+    // C5 = space 2 (y=115) = staffPosition 7
+    // D5 = line 3 (y=110) = staffPosition 8
+    // E5 = space 3 (y=105) = staffPosition 9
+    // F5 = line 4 (y=100) = staffPosition 10
+    
+    // E4 (staffPosition 2) should be at y=140
+    // Each half-step = 5 pixels vertical spacing
+    const e4Position = 2;
+    const e4Y = 140;
+    
+    return e4Y - (staffPosition - e4Position) * 5;
   };
 
   // Check if note needs ledger lines
   const needsLedgerLines = (staffPosition: number): number[] => {
     const ledgerLines = [];
-    if (staffPosition < -4) {
-      for (let i = -6; i >= staffPosition; i -= 2) {
-        ledgerLines.push(i);
+    
+    // Below staff (C4 and below need ledger lines)
+    if (staffPosition <= 0) {
+      for (let i = 0; i >= staffPosition; i -= 2) {
+        if (i <= 0) ledgerLines.push(i);
       }
     }
-    if (staffPosition > 10) {
+    
+    // Above staff (A5 and above need ledger lines) 
+    if (staffPosition >= 12) {
       for (let i = 12; i <= staffPosition; i += 2) {
-        ledgerLines.push(i);
+        if (i >= 12) ledgerLines.push(i);
       }
     }
+    
     return ledgerLines;
   };
 
@@ -126,7 +150,7 @@ export default function MusicalNotation({
                   fill={isCurrentNote ? "#3b82f6" : "#666"}
                   textAnchor="middle"
                 >
-                  {note.name}{note.octave}
+                  {note.name.replace('#', '♯').replace('b', '♭')}
                 </text>
                 
                 {/* Accidentals */}

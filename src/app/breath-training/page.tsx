@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import MidiStatusCompact from "@/components/MidiStatusCompact";
+import AudioFeedback from "@/components/AudioFeedback";
 
 interface BreathExercise {
   id: string;
@@ -320,6 +321,9 @@ export default function BreathTrainingPage() {
         </div>
       </div>
       <MidiStatusCompact />
+      <div className="fixed bottom-4 left-4 z-50">
+        <AudioFeedback />
+      </div>
     </div>
   );
 }

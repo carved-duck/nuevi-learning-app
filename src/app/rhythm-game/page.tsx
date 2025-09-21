@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { RhythmPattern } from "@/types/nuevi";
 import MidiStatusCompact from "@/components/MidiStatusCompact";
+import AudioFeedback from "@/components/AudioFeedback";
 
 const rhythmPatterns: RhythmPattern[] = [
   {
@@ -409,6 +410,9 @@ export default function RhythmGamePage() {
         </div>
       </div>
       <MidiStatusCompact />
+      <div className="fixed bottom-4 left-4 z-50">
+        <AudioFeedback />
+      </div>
     </div>
   );
 }

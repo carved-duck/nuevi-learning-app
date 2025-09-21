@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Scale } from "@/types/nuevi";
 import MidiStatusCompact from "@/components/MidiStatusCompact";
 import MusicalNotation from "@/components/MusicalNotation";
+import AudioFeedback from "@/components/AudioFeedback";
 
 const scales: Scale[] = [
   {
@@ -371,6 +372,9 @@ export default function ScalePracticePage() {
         </div>
       </div>
       <MidiStatusCompact />
+      <div className="fixed bottom-4 left-4 z-50">
+        <AudioFeedback />
+      </div>
     </div>
   );
 }

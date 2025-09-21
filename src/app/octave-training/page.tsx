@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import OctaveTrainer from "@/components/OctaveTrainer";
 import MidiStatusCompact from "@/components/MidiStatusCompact";
+import AudioFeedback from "@/components/AudioFeedback";
 
 const octaveExercises = [
   { name: "Center Position", octave: 0, description: "Start with the center (0) position" },
@@ -216,6 +217,9 @@ export default function OctaveTrainingPage() {
         </div>
       </div>
       <MidiStatusCompact />
+      <div className="fixed bottom-4 left-4 z-50">
+        <AudioFeedback />
+      </div>
     </div>
   );
 }
